@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>PLAYZONE — игровая вселенная</title>
+  <link rel="stylesheet" href="style(999).css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <button class="brand" id="homeBtn" aria-label="На главную">
+        <span class="brand-icon">P</span><span>PLAY<span class="gold">ZONE</span></span>
+      </button>
+      <div class="header-right">
+        <div class="coin-box">🪙 <span id="coins">100</span></div>
+        <button class="icon-button" id="settingsBtn" aria-label="Настройки">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen active" id="registerScreen">
+        <div class="welcome-card">
+          <div class="big-logo">P</div><p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ В PLAYZONE</p>
+          <h1>Твоя игровая вселенная</h1><p class="muted">Создай профиль и выбирай игру по настроению.</p>
+          <label for="username">Твоё имя</label><input id="username" maxlength="18" placeholder="Например, Нурсултан">
+          <button class="primary-button full" id="registerBtn">Начать играть →</button>
+          <p class="small-muted">Профиль и прогресс сохраняются на этом устройстве.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="menuScreen">
+        <div class="hero">
+          <p class="eyebrow">ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</p>
+          <h1>Привет, <span id="playerName">Игрок</span>!</h1>
+          <p class="muted">Выбирай игру, устанавливай рекорды и собирай монеты.</p>
+        </div>
+        <div class="menu-stats">
+          <div class="stat-card"><span>🎮</span><small>Игр доступно</small><strong>6</strong></div>
+          <div class="stat-card"><span>🪙</span><small>Монеты</small><strong id="menuCoins">100</strong></div>
+          <div class="stat-card"><span>⭐</span><small>Слово+ пройдено</small><strong id="menuCompleted">0</strong></div>
+        </div>
+        <div class="daily-card">
+          <div class="daily-card-icon">🎁</div>
+          <div class="daily-card-copy">
+            <span class="eyebrow">ЕЖЕДНЕВНЫЙ БОНУС</span>
+            <h2>Забирай монеты каждый день</h2>
+            <p id="dailyRewardStatus">Твоя награда уже ждёт тебя.</p>
+            <small id="dailyCountdown"></small>
+          </div>
+          <button class="daily-claim" id="dailyRewardBtn">Забрать +25 🪙</button>
+        </div>
+        <button class="primary-button full big-button" id="continueWordBtn">🔤 Продолжить «Слово+» · уровень <span id="homeWordLevel">1</span></button>
+        <button class="secondary-button full" id="openGamesBtn">🎮 Открыть библиотеку игр</button>
+        <div class="developer-card"><span>Команда разработчиков</span><strong>Нурсултан Баимбетов · Снежана Тарасьева</strong></div>
+      </section>
+
+      <section class="screen" id="gamesScreen">
+        <div class="section-heading">
+          <p class="eyebrow">БИБЛИОТЕКА PLAYZONE</p>
+          <h1>Выбирай игру</h1>
+          <p class="muted">Все развлечения собраны в одном месте.</p>
+        </div>
+        <div class="search-wrap"><span>⌕</span><input id="gameSearch" type="search" placeholder="Найти игру..." autocomplete="off"></div>
+        <div class="games-grid" id="gamesGrid">
+          <button class="game-tile featured" data-open-game="word"><span class="tile-icon">🔤</span><span class="tile-title">Слово+</span><span class="tile-desc">Собирай слова и проходи уровни</span><span class="tile-arrow">Играть →</span></button>
+          <button class="game-tile" data-open-game="2048"><span class="tile-icon">🔢</span><span class="tile-title">2048</span><span class="tile-desc">Объединяй числа и достигни 2048</span><span class="tile-arrow">Играть →</span></button>
+          <button class="game-tile" data-open-game="tic"><span class="tile-icon">⭕</span><span class="tile-title">Крестики-нолики</span><span class="tile-desc">Компьютер или второй игрок</span><span class="tile-arrow">Играть →</span></button>
+          <button class="game-tile" data-open-game="quiz"><span class="tile-icon">🧠</span><span class="tile-title">Викторина</span><span class="tile-desc">20 вопросов на выбранную тему</span><span class="tile-arrow">Играть →</span></button>
+          <button class="game-tile" data-open-game="sea"><span class="tile-icon">🚢</span><span class="tile-title">Морской бой</span><span class="tile-desc">Расставь флот и победи соперника</span><span class="tile-arrow">Играть →</span></button>
+          <button class="game-tile" data-open-game="sudoku"><span class="tile-icon">🔢</span><span class="tile-title">Судоку</span><span class="tile-desc">Заполни поле цифрами от 1 до 9</span><span class="tile-arrow">Играть →</span></button>
+        </div>
+        <p class="games-empty hidden" id="gamesEmpty">Ничего не найдено. Попробуй другое название.</p>
+      </section>
+
+      <!-- СЛОВО+ -->
+      <section class="screen" id="gameScreen">
+        <div class="game-heading">
+          <button class="back-button" id="gameBackBtn">← Все игры</button>
+          <div class="level-label">УРОВЕНЬ <strong id="levelNumber">1</strong></div>
+          <div class="level-progress"><div id="levelProgress"></div></div>
+        </div>
+        <div class="game-card">
+          <div class="game-top">
+            <div><p class="eyebrow">СОБЕРИ СЛОВА</p><h2>Найди все слова</h2></div>
+            <div class="found-counter" id="foundCounter">0 / 10</div>
+          </div>
+          <div class="word-list" id="wordList"></div>
+          <div class="message" id="message">Проводи по буквам, чтобы составить слово</div>
+          <div class="wheel-area"><div class="wheel" id="wheel"><svg id="trace" viewBox="0 0 280 280"></svg></div></div>
+          <div class="game-controls">
+            <button class="secondary-button" id="clearBtn">↶ Очистить</button>
+            <button class="secondary-button" id="shuffleBtn">⤨ Перемешать</button>
+          </div>
+        </div>
+        <button class="hint-button full" id="hintBtn">✦ Подсказка · 25 монет</button>
+        <button class="secondary-button full" id="wordMapBtn">▦ Карта уровней</button>
+      </section>
+
+      <section class="screen" id="mapScreen">
+        <div class="section-heading">
+          <button class="back-button" id="mapBackBtn">← Назад</button>
+          <h1>Карта уровней</h1>
+          <p class="muted">Выбирай любой открытый уровень.</p>
+        </div>
+        <div class="level-grid" id="levelGrid"></div>
+      </section>
+
+      <section class="screen" id="settingsScreen">
+        <div class="section-heading">
+          <button class="back-button" id="settingsBackBtn">← Назад</button>
+          <h1>Настройки</h1>
+        </div>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div><strong>Звуковые эффекты</strong><p class="muted">Звуки в играх</p></div>
+            <input type="checkbox" id="soundToggle" checked>
+          </div>
+          <div class="setting-row">
+            <div><strong>Игрок</strong><p class="muted" id="settingsPlayer">Игрок</p></div>
+            <button class="small-button" id="changeNameBtn">Изменить</button>
+          </div>
+          <button class="danger-button full" id="resetBtn">Сбросить весь прогресс</button>
+        </div>
+      </section>
+
+      <section class="screen" id="completeScreen">
+        <div class="complete-card">
+          <div class="complete-icon">🏆</div>
+          <p class="eyebrow">ПОЗДРАВЛЯЕМ!</p>
+          <h1>Уровень пройден!</h1>
+          <p class="muted">Ты нашёл все 10 слов.</p>
+          <div class="reward">+15 🪙</div>
+          <button class="primary-button full" id="nextLevelBtn">Следующий уровень →</button>
+          <button class="secondary-button full" id="completeMapBtn">Карта уровней</button>
+          <button class="secondary-button full" id="completeHomeBtn">Все игры</button>
+        </div>
+      </section>
+
+      <!-- 2048 -->
+      <section class="screen" id="game2048Screen">
+        <div class="mini-heading">
+          <button class="back-button" data-back-home>← Все игры</button>
+          <div><p class="eyebrow">ЧИСЛОВАЯ ГОЛОВОЛОМКА</p><h1>2048</h1></div>
+        </div>
+        <div class="mini-score-row">
+          <div class="mini-score">СЧЁТ<strong id="score2048">0</strong></div>
+          <div class="mini-score">РЕКОРД<strong id="best2048">0</strong></div>
+        </div>
+        <div class="board-2048" id="board2048" tabindex="0" aria-label="Поле 2048"></div>
+        <p class="muted center">Управление: стрелки на клавиатуре или свайп по полю.</p>
+        <button class="primary-button full" id="restart2048">Новая игра</button>
+      </section>
+
+      <!-- КРЕСТИКИ-НОЛИКИ -->
+      <section class="screen" id="ticScreen">
+        <div class="mini-heading">
+          <button class="back-button" data-back-home>← Все игры</button>
+          <div><p class="eyebrow">ДУЭЛЬ НА ЛОГИКУ</p><h1>Крестики-нолики</h1></div>
+        </div>
+        <div class="mode-panel" id="ticSetup">
+          <h2>Выбери режим</h2>
+          <div class="choice-grid">
+            <button class="choice-card selected" data-tic-mode="bot">
+              <span>🤖</span><b>Против компьютера</b><small>Три уровня сложности</small>
+            </button>
+            <button class="choice-card" data-tic-mode="human">
+              <span>👥</span><b>Два игрока</b><small>На одном устройстве</small>
+            </button>
+          </div>
+          <div id="ticDifficultyWrap" class="difficulty-wrap">
+            <p class="muted">Сложность компьютера</p>
+            <div class="segmented">
+              <button class="selected" data-difficulty="easy">Лёгкий</button>
+              <button data-difficulty="medium">Средний</button>
+              <button data-difficulty="expert">Эксперт</button>
+            </div>
+          </div>
+          <button class="primary-button full" id="ticStart">Начать игру</button>
+        </div>
+        <div class="tic-game hidden" id="ticGame">
+          <div class="tic-toolbar">
+            <span class="pill" id="ticModeLabel">🤖 Компьютер · Лёгкий</span>
+            <button class="small-button" id="ticChangeMode">Изменить режим</button>
+          </div>
+          <div class="tic-status" id="ticStatus">Твой ход — X</div>
+          <div class="tic-board" id="ticBoard"></div>
+          <div class="tic-result hidden" id="ticResult"></div>
+          <button class="primary-button full" id="ticRestart">Новая партия</button>
+        </div>
+      </section>
+
+      <!-- ВИКТОРИНА -->
+      <section class="screen" id="quizScreen">
+        <div class="mini-heading">
+          <button class="back-button" data-back-home>← Все игры</button>
+          <div><p class="eyebrow">ПРОВЕРЬ СЕБЯ</p><h1>Викторина</h1></div>
+        </div>
+        <div id="quizSetup" class="mode-panel">
+          <h2>Выбери тему</h2>
+          <p class="muted">Каждый раунд — 20 случайных вопросов. Выбери уровень обучения.</p>
+          <label class="quiz-grade-label" for="quizGrade">Класс / уровень</label>
+          <select id="quizGrade" class="quiz-grade">
+            <option value="primary">1–4 классы · Начальный</option>
+            <option value="middle" selected>5–7 классы · Средний</option>
+            <option value="high">8–11 классы · Продвинутый</option>
+          </select>
+          <div class="quiz-category-grid">
+            <button class="choice-card" data-quiz-topic="it"><span>💻</span><b>Информатика</b><small>Компьютеры, интернет и технологии</small></button>
+            <button class="choice-card" data-quiz-topic="science"><span>🔬</span><b>Наука и природа</b><small>Мир вокруг нас</small></button>
+            <button class="choice-card" data-quiz-topic="general"><span>🌍</span><b>Общие знания</b><small>География, история и культура</small></button>
+            <button class="choice-card" data-quiz-topic="logic"><span>🧩</span><b>Логика</b><small>Задачи на сообразительность</small></button>
+          </div>
+        </div>
+        <div class="quiz-panel hidden" id="quizGame">
+          <div class="quiz-toolbar">
+            <button class="back-button" id="quizChangeTopic">← Темы</button>
+            <span class="pill" id="quizTopicLabel">Информатика</span>
+          </div>
+          <div class="quiz-meta">
+            <span id="quizProgress">Вопрос 1 из 20</span>
+            <span id="quizScore">Очки: 0</span>
+          </div>
+          <div class="quiz-progress"><div id="quizProgressBar"></div></div>
+          <h2 id="quizQuestion">Загрузка вопроса...</h2>
+          <div id="quizAnswers" class="quiz-answers"></div>
+          <p class="message" id="quizFeedback"></p>
+          <div class="quiz-auto" id="quizAuto">Следующий вопрос через 1 сек…</div>
+          <button class="primary-button full hidden" id="quizRestart">Пройти ещё раз</button>
+        </div>
+      </section>
+
+      <!-- МОРСКОЙ БОЙ -->
+      <section class="screen" id="seaScreen">
+        <div class="mini-heading">
+          <button class="back-button" data-back-home>← Все игры</button>
+          <div><p class="eyebrow">МОРСКОЕ СРАЖЕНИЕ</p><h1>Морской бой</h1></div>
+        </div>
+        <div class="sea-setup" id="seaSetup">
+          <h2>Расставь свой флот</h2>
+          <p class="muted">Поле 10×10. Выбирай корабль, направление и нажимай на клетки. Корабли не могут соприкасаться даже углами.</p>
+          <div class="fleet-list" id="fleetList"></div>
+          <div class="sea-setup-actions">
+            <button class="secondary-button" id="seaRotate">↻ Повернуть: горизонтально</button>
+            <button class="secondary-button" id="seaRandom">🎲 Авторасстановка</button>
+          </div>
+          <div class="sea-board-wrap">
+            <div class="axis-labels" id="ownAxis"></div>
+            <div class="sea-board" id="seaOwnBoard"></div>
+          </div>
+          <button class="primary-button full" id="seaStart" disabled>Начать битву</button>
+          <p class="small-muted" id="seaSetupMessage">Выбери корабль в списке и размести его на поле.</p>
+        </div>
+        <div class="sea-game hidden" id="seaGame">
+          <div class="sea-status" id="seaStatus">Твой ход! Стреляй по полю противника.</div>
+          <div class="sea-scoreline">
+            <span>Твои корабли: <b id="seaMyFleet">10</b></span>
+            <span>Корабли врага: <b id="seaEnemyFleet">10</b></span>
+          </div>
+          <h3>Поле противника — атакуй здесь</h3>
+          <div class="sea-board-wrap">
+            <div class="axis-labels" id="enemyAxis"></div>
+            <div class="sea-board" id="seaEnemyBoard"></div>
+          </div>
+          <h3>Твой флот</h3>
+          <div class="sea-board-wrap">
+            <div class="axis-labels" id="myAxis"></div>
+            <div class="sea-board own-small" id="seaMyBoard"></div>
+          </div>
+          <button class="primary-button full" id="seaAgain">Новая битва</button>
+        </div>
+      </section>
+
+      <!-- СУДОКУ -->
+      <section class="screen" id="sudokuScreen">
+        <div class="mini-heading">
+          <button class="back-button" data-back-home>← Все игры</button>
+          <div><p class="eyebrow">ЧИСЛОВАЯ ЛОГИКА</p><h1>Судоку</h1></div>
+        </div>
+        <div class="sudoku-toolbar">
+          <label for="sudokuDifficulty">Сложность</label>
+          <select id="sudokuDifficulty" class="quiz-grade">
+            <option value="easy">Лёгкая</option>
+            <option value="medium">Средняя</option>
+            <option value="hard">Сложная</option>
+          </select>
+          <div class="sudoku-time"><span>ВРЕМЯ</span><b id="sudokuTimer">00:00</b></div>
+        </div>
+        <div class="sudoku-panel">
+          <div class="sudoku-info">
+            <span id="sudokuDifficultyLabel">Лёгкий уровень</span>
+            <span id="sudokuMistakes">Ошибки: 0</span>
+          </div>
+          <div class="sudoku-board" id="sudokuBoard" role="grid" aria-label="Поле судоку"></div>
+          <div class="sudoku-numpad" id="sudokuNumpad">
+            <button type="button" data-sudoku-number="1">1</button>
+            <button type="button" data-sudoku-number="2">2</button>
+            <button type="button" data-sudoku-number="3">3</button>
+            <button type="button" data-sudoku-number="4">4</button>
+            <button type="button" data-sudoku-number="5">5</button>
+            <button type="button" data-sudoku-number="6">6</button>
+            <button type="button" data-sudoku-number="7">7</button>
+            <button type="button" data-sudoku-number="8">8</button>
+            <button type="button" data-sudoku-number="9">9</button>
+            <button type="button" class="sudoku-erase" data-sudoku-number="0">⌫</button>
+          </div>
+          <p class="message sudoku-message" id="sudokuMessage">Выбери пустую клетку, затем нажми цифру.</p>
+        </div>
+        <div class="sudoku-actions">
+          <button class="secondary-button" id="sudokuCheck">Проверить</button>
+          <button class="hint-button" id="sudokuHint">Подсказка · 5 🪙</button>
+          <button class="secondary-button" id="sudokuRestart">Заново</button>
+          <button class="primary-button" id="sudokuNew">Новая игра</button>
+        </div>
+        <p class="small-muted center">Каждая цифра от 1 до 9 должна встречаться по одному разу в каждой строке, колонке и квадрате 3×3.</p>
+      </section>
+
+      <!-- ПРОФИЛЬ -->
+      <section class="screen" id="profileScreen">
+        <div class="section-heading">
+          <p class="eyebrow">ТВОЙ АККАУНТ</p>
+          <h1>Профиль</h1>
+          <p class="muted">Настрой свой игровой профиль.</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatarPreview">🎮</div>
+          <h2 id="profileNamePreview">Игрок</h2>
+          <p class="muted">Участник PLAYZONE</p>
+          <div class="profile-stats">
+            <div><b id="profileGamesCount">0</b><small>Игр сыграно</small></div>
+            <div><b id="profileLevelsCount">0</b><small>Уровней пройдено</small></div>
+            <div><b id="profileCoinsCount">100</b><small>Монет</small></div>
+          </div>
+        </div>
+        <div class="settings-card profile-edit-card">
+          <label for="profileNameInput">Имя игрока</label>
+          <input id="profileNameInput" maxlength="18" placeholder="Твоё имя">
+          <label for="profileEmailInput">Электронная почта</label>
+          <input id="profileEmailInput" type="email" placeholder="name@example.com">
+          <p class="small-muted">Почта сохраняется только в этом браузере. Подтверждение адреса появится при подключении сервера.</p>
+          <label>Выбери аватар</label>
+          <div class="avatar-picker" id="avatarPicker">
+            <button type="button" data-avatar="🎮">🎮</button>
+            <button type="button" data-avatar="😎">😎</button>
+            <button type="button" data-avatar="🦊">🦊</button>
+            <button type="button" data-avatar="🐼">🐼</button>
+            <button type="button" data-avatar="🐉">🐉</button>
+            <button type="button" data-avatar="🚀">🚀</button>
+            <button type="button" data-avatar="👑">👑</button>
+            <button type="button" data-avatar="⚡">⚡</button>
+          </div>
+          <button class="primary-button full" id="saveProfileBtn">Сохранить профиль</button>
+        </div>
+        <div class="developer-card">
+          <span>Команда разработчиков</span>
+          <strong>Нурсултан Баимбетов · Снежана Тарасьева</strong>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Главная навигация">
+      <button class="nav-item active" data-nav="menuScreen"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-nav="gamesScreen" data-focus-search><span>⌕</span><small>Поиск</small></button>
+      <button class="nav-item" data-nav="gamesScreen"><span>🎮</span><small>Игры</small></button>
+      <button class="nav-item" data-nav="profileScreen"><span>♙</span><small>Профиль</small></button>
+    </nav>
+
+    <footer>PLAYZONE · Нурсултан Баимбетов · Снежана Тарасьева</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
